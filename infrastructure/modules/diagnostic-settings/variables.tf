@@ -53,3 +53,13 @@ variable "target_resource_id" {
   type        = string
   description = "value of the target resource id"
 }
+
+variable "log_analytics_destination_type" {
+  type        = string
+  description = "\"Dedicated\" for resource-specific tables, \"AzureDiagnostics\" for the shared legacy table. Null keeps the Azure default."
+  default     = null
+  validation {
+    condition     = var.log_analytics_destination_type == null ? true : contains(["Dedicated", "AzureDiagnostics"], var.log_analytics_destination_type)
+    error_message = "Must be null, \"Dedicated\" or \"AzureDiagnostics\"."
+  }
+}

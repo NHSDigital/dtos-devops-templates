@@ -36,3 +36,15 @@ module "firewall-policy" {
 
   tags = var.tags
 }
+
+module "diagnostic-settings" {
+  count  = var.diagnostics_enabled ? 1 : 0
+  source = "../diagnostic-settings"
+
+  name                           = "${var.firewall_name}-diagnostic-setting"
+  target_resource_id             = azurerm_firewall.firewall.id
+  log_analytics_workspace_id     = var.log_analytics_workspace_id
+  log_analytics_destination_type = var.log_analytics_destination_type
+  enabled_log                    = var.monitor_diagnostic_setting_firewall_enabled_logs
+  enabled_metric                 = var.monitor_diagnostic_setting_firewall_metrics
+}
