@@ -34,6 +34,13 @@ resource "azurerm_container_app_job" "this" {
   replica_retry_limit          = var.replica_retry_limit
   workload_profile_name        = var.workload_profile_name
 
+  lifecycle {
+    precondition {
+      condition     = var.event_trigger == null || var.cron_expression == null
+      error_message = "event_trigger and cron_expression are mutually exclusive; set only one."
+    }
+  }
+
   identity {
     type         = "UserAssigned"
     identity_ids = local.all_identity_ids
@@ -74,7 +81,7 @@ resource "azurerm_container_app_job" "this" {
 
   # Configure manual trigger for on-demand execution via CLI
   dynamic "manual_trigger_config" {
-    for_each = var.cron_expression == null ? [1] : []
+    for_each = var.event_trigger == null && var.cron_expression == null ? [1] : []
     content {
       parallelism              = var.job_parallelism
       replica_completion_count = var.replica_completion_count
@@ -83,11 +90,29 @@ resource "azurerm_container_app_job" "this" {
 
   # Configure schedule trigger for scheduled execution
   dynamic "schedule_trigger_config" {
-    for_each = var.cron_expression != null ? [1] : []
+    for_each = var.event_trigger == null && var.cron_expression != null ? [1] : []
     content {
       cron_expression          = var.cron_expression
       parallelism              = var.job_parallelism
       replica_completion_count = var.replica_completion_count
+    }
+  }
+
+  # Configure event-driven trigger (single KEDA scale rule; MI auth)
+  dynamic "event_trigger_config" {
+    for_each = var.event_trigger != null ? [var.event_trigger] : []
+    content {
+      parallelism              = var.job_parallelism
+      replica_completion_count = var.replica_completion_count
+
+      scale {
+        rules {
+          name             = event_trigger_config.value.name
+          custom_rule_type = event_trigger_config.value.custom_rule_type
+          metadata         = event_trigger_config.value.metadata
+          identity_id      = module.container_app_identity.id
+        }
+      }
     }
   }
 

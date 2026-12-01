@@ -114,7 +114,7 @@ Default: `null`
 
 ### <a name="input_cron_expression"></a> [cron\_expression](#input\_cron\_expression)
 
-Description: Cron formatted repeating schedule of a Cron Job eg. '0 5 * * *'. Optional.
+Description: Cron formatted repeating schedule of a Cron Job eg. '0 5 * * *'. Optional. Mutually exclusive with event\_trigger.
 
 Type: `string`
 
@@ -135,6 +135,23 @@ Description: Environment variables to pass to the container app. Only non-secret
 Type: `map(string)`
 
 Default: `{}`
+
+### <a name="input_event_trigger"></a> [event\_trigger](#input\_event\_trigger)
+
+Description: Optional event-driven trigger. Mutually exclusive with cron\_expression.
+When null (default), the job uses manual trigger unless cron\_expression is set.
+
+Type:
+
+```hcl
+object({
+    name             = string
+    custom_rule_type = string
+    metadata         = map(string)
+  })
+```
+
+Default: `null`
 
 ### <a name="input_fetch_secrets_from_app_key_vault"></a> [fetch\_secrets\_from\_app\_key\_vault](#input\_fetch\_secrets\_from\_app\_key\_vault)
 
@@ -256,7 +273,25 @@ Version:
 Source: ../rbac-assignment
 
 Version:
+## Outputs
 
+The following outputs are exported:
+
+### <a name="output_id"></a> [id](#output\_id)
+
+Description: The ID of the Container App Job.
+
+### <a name="output_identity_id"></a> [identity\_id](#output\_identity\_id)
+
+Description: Resource ID of the module user-assigned managed identity.
+
+### <a name="output_identity_principal_id"></a> [identity\_principal\_id](#output\_identity\_principal\_id)
+
+Description: Principal ID of the module user-assigned managed identity.
+
+### <a name="output_name"></a> [name](#output\_name)
+
+Description: The name of the Container App Job.
 ## Resources
 
 The following resources are used by this module:
