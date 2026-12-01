@@ -22,18 +22,6 @@ Description: The name of storage account container id for the Dead Letter queue.
 
 Type: `string`
 
-### <a name="input_function_endpoint"></a> [function\_endpoint](#input\_function\_endpoint)
-
-Description: The function endpoint value
-
-Type: `string`
-
-### <a name="input_principal_id"></a> [principal\_id](#input\_principal\_id)
-
-Description: The principal id of the function app.
-
-Type: `string`
-
 ### <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name)
 
 Description: The name of the resource group in which to create the Event Grid. Changing this forces a new resource to be created.
@@ -49,6 +37,47 @@ Type: `string`
 ## Optional Inputs
 
 The following input variables are optional (have default values):
+
+### <a name="input_function_endpoint"></a> [function\_endpoint](#input\_function\_endpoint)
+
+Description: The Azure Function resource ID for delivery. Mutually exclusive with storage\_queue\_endpoint; exactly one must be set.
+
+Type: `string`
+
+Default: `null`
+
+### <a name="input_included_event_types"></a> [included\_event\_types](#input\_included\_event\_types)
+
+Description: Optional list of Event Grid event types to deliver. When null, all event types are included.
+For blob uploads use ["Microsoft.Storage.BlobCreated"].
+
+Type: `list(string)`
+
+Default: `null`
+
+### <a name="input_principal_id"></a> [principal\_id](#input\_principal\_id)
+
+Description: The principal id of the function app. Required when function\_endpoint is set; unused for storage queue delivery.
+
+Type: `string`
+
+Default: `null`
+
+### <a name="input_storage_queue_endpoint"></a> [storage\_queue\_endpoint](#input\_storage\_queue\_endpoint)
+
+Description: Storage Queue destination for Event Grid delivery. Mutually exclusive with function\_endpoint; exactly one must be set.
+Grant the Event Grid topic identity Storage Queue Data Message Sender on the storage account.
+
+Type:
+
+```hcl
+object({
+    storage_account_id = string
+    queue_name         = string
+  })
+```
+
+Default: `null`
 
 ### <a name="input_tags"></a> [tags](#input\_tags)
 

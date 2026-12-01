@@ -14,12 +14,26 @@ variable "resource_group_name" {
 
 variable "function_endpoint" {
   type        = string
-  description = "The function endpoint value"
+  description = "The Azure Function resource ID for delivery. Mutually exclusive with storage_queue_endpoint; exactly one must be set."
+  default     = null
+}
+
+variable "storage_queue_endpoint" {
+  description = <<-EOT
+    Storage Queue destination for Event Grid delivery. Mutually exclusive with function_endpoint; exactly one must be set.
+    Grant the Event Grid topic identity Storage Queue Data Message Sender on the storage account.
+  EOT
+  type = object({
+    storage_account_id = string
+    queue_name         = string
+  })
+  default = null
 }
 
 variable "principal_id" {
   type        = string
-  description = "The principal id of the function app."
+  description = "The principal id of the function app. Required when function_endpoint is set; unused for storage queue delivery."
+  default     = null
 }
 
 variable "azurerm_eventgrid_id" {
@@ -41,4 +55,13 @@ variable "dead_letter_storage_account_container_name" {
 variable "dead_letter_storage_account_id" {
   description = "The name of storage account container id for the Dead Letter queue."
   type        = string
+}
+
+variable "included_event_types" {
+  description = <<-EOT
+    Optional list of Event Grid event types to deliver. When null, all event types are included.
+    For blob uploads use ["Microsoft.Storage.BlobCreated"].
+  EOT
+  type        = list(string)
+  default     = null
 }
