@@ -65,3 +65,17 @@ variable "included_event_types" {
   type        = list(string)
   default     = null
 }
+
+variable "subject_filter" {
+  description = <<-EOT
+    Optional subject filter for the subscription. Use to limit events by container and/or file type.
+    Container: subject_begins_with = "/blobServices/default/containers/uploads/"
+    File type: subject_ends_with = ".csv"
+  EOT
+  type = object({
+    subject_begins_with = optional(string)
+    subject_ends_with   = optional(string)
+    case_sensitive      = optional(bool)
+  })
+  default = null
+}

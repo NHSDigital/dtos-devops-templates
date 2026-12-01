@@ -31,6 +31,15 @@ resource "azurerm_eventgrid_event_subscription" "eventgrid_event_subscription" {
 
   included_event_types = var.included_event_types
 
+  dynamic "subject_filter" {
+    for_each = var.subject_filter != null ? [var.subject_filter] : []
+    content {
+      subject_begins_with = subject_filter.value.subject_begins_with
+      subject_ends_with   = subject_filter.value.subject_ends_with
+      case_sensitive      = subject_filter.value.case_sensitive
+    }
+  }
+
   storage_blob_dead_letter_destination {
     storage_account_id          = var.dead_letter_storage_account_id
     storage_blob_container_name = var.dead_letter_storage_account_container_name

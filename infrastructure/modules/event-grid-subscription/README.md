@@ -48,9 +48,12 @@ module "event-grid-subscription" {
 }
 ```
 
-## Event type filter
+## Event filters
 
-Optional. When unset, all event types are delivered. For blob-upload triggers:
+Optional. When unset, all event types and subjects are delivered.
+
+- `included_event_types` — *what* happened (e.g. `BlobCreated`)
+- `subject_filter` — *where* / *which files* (container prefix and/or file extension)
 
 ```hcl
 module "event-grid-subscription" {
@@ -66,6 +69,11 @@ module "event-grid-subscription" {
   }
 
   included_event_types = ["Microsoft.Storage.BlobCreated"]
+
+  subject_filter = {
+    subject_begins_with = "/blobServices/default/containers/uploads/"
+    subject_ends_with   = ".csv"
+  }
 
   dead_letter_storage_account_id             = module.storage.storage_account_id
   dead_letter_storage_account_container_name = "deadletter"

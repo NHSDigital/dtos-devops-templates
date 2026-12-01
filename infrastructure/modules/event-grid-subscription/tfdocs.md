@@ -79,6 +79,22 @@ object({
 
 Default: `null`
 
+### <a name="input_subject_filter"></a> [subject\_filter](#input\_subject\_filter)
+
+Description: Optional subject filter for the subscription. Use to limit events by container and/or file type. Container: subject\_begins\_with = "/blobServices/default/containers/uploads/" File type: subject\_ends\_with = ".csv"
+
+Type:
+
+```hcl
+object({
+  subject_begins_with = optional(string)
+  subject_ends_with   = optional(string)
+  case_sensitive      = optional(bool)
+})
+```
+
+Default: `null`
+
 ### <a name="input_tags"></a> [tags](#input\_tags)
 
 Description: A mapping of tags to assign to the Event Grid topic.
