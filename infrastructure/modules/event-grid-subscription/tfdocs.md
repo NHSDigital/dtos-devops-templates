@@ -81,7 +81,7 @@ Default: `null`
 
 ### <a name="input_subject_filter"></a> [subject\_filter](#input\_subject\_filter)
 
-Description: Optional subject filter for the subscription. Use to limit events by container and/or file type. Container: subject\_begins\_with = "/blobServices/default/containers/uploads/" File type: subject\_ends\_with = ".csv"
+Description: Optional filter on the event subject path. Limits which events are delivered based on subject\_begins\_with and/or subject\_ends\_with (optionally case\_sensitive).
 
 Type:
 

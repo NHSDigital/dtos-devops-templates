@@ -52,32 +52,30 @@ module "event-grid-subscription" {
 
 Optional. When unset, all event types and subjects are delivered.
 
-- `included_event_types` — *what* happened (e.g. `BlobCreated`)
-- `subject_filter` — *where* / *which files* (container prefix and/or file extension)
+- `included_event_types` — filter by event type
+- `subject_filter` — filter by event subject prefix and/or suffix
 
 ```hcl
 module "event-grid-subscription" {
   source = "../../../dtos-devops-templates/infrastructure/modules/event-grid-subscription"
 
-  subscription_name    = "blob-created-sub"
+  subscription_name    = "filtered-sub"
   resource_group_name  = var.resource_group_name
-  azurerm_eventgrid_id = azurerm_eventgrid_system_topic.storage.id
+  azurerm_eventgrid_id = module.event_grid_topic.id
 
   storage_queue_endpoint = {
     storage_account_id = module.storage.storage_account_id
-    queue_name         = "blob-trigger"
+    queue_name         = "job-trigger"
   }
 
-  included_event_types = ["Microsoft.Storage.BlobCreated"]
+  included_event_types = ["My.Custom.EventType"]
 
   subject_filter = {
-    subject_begins_with = "/blobServices/default/containers/uploads/"
-    subject_ends_with   = ".csv"
+    subject_begins_with = "/resources/orders/"
+    subject_ends_with   = ".json"
   }
 
   dead_letter_storage_account_id             = module.storage.storage_account_id
   dead_letter_storage_account_container_name = "deadletter"
 }
 ```
-
-For storage blob events, scope the subscription to a storage **system topic** (or the storage account), not a custom topic.
