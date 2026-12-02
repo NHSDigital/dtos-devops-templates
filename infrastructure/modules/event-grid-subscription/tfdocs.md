@@ -81,16 +81,17 @@ Default: `null`
 
 ### <a name="input_subject_filter"></a> [subject\_filter](#input\_subject\_filter)
 
-Description: Optional filter on the event subject path. Limits which events are delivered based on subject\_begins\_with and/or subject\_ends\_with (optionally case\_sensitive).
+Description: Optional filter on the event subject path. Limits which events are delivered based on
+subject\_begins\_with and/or subject\_ends\_with (optionally case\_sensitive).
 
 Type:
 
 ```hcl
 object({
-  subject_begins_with = optional(string)
-  subject_ends_with   = optional(string)
-  case_sensitive      = optional(bool)
-})
+    subject_begins_with = optional(string)
+    subject_ends_with   = optional(string)
+    case_sensitive      = optional(bool)
+  })
 ```
 
 Default: `null`
