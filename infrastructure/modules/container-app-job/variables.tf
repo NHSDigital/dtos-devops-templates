@@ -66,9 +66,22 @@ variable "container_command" {
 }
 
 variable "cron_expression" {
-  description = "Cron formatted repeating schedule of a Cron Job eg. '0 5 * * *'. Optional."
+  description = "Cron formatted repeating schedule of a Cron Job eg. '0 5 * * *'. Optional. Mutually exclusive with event_trigger."
   type        = string
   default     = null
+}
+
+variable "event_trigger" {
+  description = <<-EOT
+    Optional event-driven trigger. Mutually exclusive with cron_expression.
+    When null (default), the job uses manual trigger unless cron_expression is set.
+  EOT
+  type = object({
+    name             = string
+    custom_rule_type = string
+    metadata         = map(string)
+  })
+  default = null
 }
 
 variable "docker_image" {
