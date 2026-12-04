@@ -28,6 +28,24 @@ Description: Slack incoming webhook URL. Stored as a SecureString workflow param
 
 Type: `string`
 
+## Optional Inputs
+
+### <a name="input_application_insights"></a> [application\_insights](#input\_application\_insights)
+
+Description: Application Insights resource to query for exceptions. Mandatory when query_exceptions is true.
+
+Type: `string`
+
+Default: `null`
+
+### <a name="input_query_exceptions"></a> [query\_exceptions](#input\_query\_exceptions)
+
+Description: Query Application Insights for exceptions when an alert fires and include them, aggregated by message, in the Slack message. Requires application_insights_id.
+
+Type: `bool`
+
+Default: `false`
+
 ## Outputs
 
 The following outputs are exported:
@@ -39,6 +57,12 @@ Description: HTTP trigger callback URL to register with an Azure Monitor action 
 
 The following resources are used by this module:
 
+- [azapi_resource.azure_monitor_logs](https://registry.terraform.io/providers/Azure/azapi/latest/docs/resources/resource) (resource)
+- [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) (data source)
+- [azurerm_managed_api.azure_monitor_logs](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/managed_api) (data source)
 - [azurerm_logic_app_action_custom.post_to_slack](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/logic_app_action_custom) (resource)
+- [azurerm_logic_app_action_custom.initialize_exception](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/logic_app_action_custom) (resource)
+- [azurerm_logic_app_action_custom.lookup_exceptions](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/logic_app_action_custom) (resource)
 - [azurerm_logic_app_trigger_http_request.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/logic_app_trigger_http_request) (resource)
 - [azurerm_logic_app_workflow.this](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/logic_app_workflow) (resource)
+- [azurerm_role_assignment.exception_reader](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) (resource)
