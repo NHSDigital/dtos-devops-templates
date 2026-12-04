@@ -61,6 +61,31 @@ Each alert posts a Block Kit message to the configured channel containing:
 | Description | Alert rule description |
 | Link | Deep link to the Failures blade (App Insights alerts) or the resource overview (all other alert types) |
 
+## Exception enrichment
+
+Optionally enable the logic app to query the exceptions table in application insights:
+
+```hcl
+query_exceptions        = true
+application_insights_id = module.app_insights.id
+}
+```
+
+`query_exceptions` defaults to `false`, and does not query application insights.
+`application_insights_id` is mandatory when it is `true`; providing the id alone
+does not enable the query. When enabled, the module enables the system managed identity for the logic app
+and assigns it the the **Monitoring Reader** role on the Application Insights resource.
+The deploying identity needs permission to create API connections and role assignments.
+
+For `Fired` alerts, the logic app queries `exceptions` from ten minutes before
+`firedDateTime` to the time `firedDateTime`.
+Exceptions are aggregated by message (top 10 by occurrences). The Slack message
+shows the count and message of each group, plus the stack of the most frequent
+group, each capped at 2800 characters. Resolved alerts skip the query.
+
+The Azure Monitor Logs managed connector must be able to query the Application
+Insights resource.
+
 ## Common alert schema
 
 The Logic App trigger is configured to accept the [Azure Monitor common alert schema](https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-common-schema). Ensure `use_common_alert_schema = true` is set on the action group webhook receiver (as shown in the usage example above), otherwise the trigger will reject the payload.
