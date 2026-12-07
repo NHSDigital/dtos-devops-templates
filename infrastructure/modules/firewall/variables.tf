@@ -122,3 +122,33 @@ variable "threat_intelligence_mode" {
     error_message = "The threat intelligence mode must be either Alert or Deny."
   }
 }
+
+variable "diagnostics_enabled" {
+  description = "Whether diagnostic settings are enabled for the firewall."
+  type        = bool
+  default     = false
+}
+
+variable "log_analytics_workspace_id" {
+  description = "The ID of the Log Analytics workspace for firewall diagnostics."
+  type        = string
+  default     = null
+}
+
+variable "log_analytics_destination_type" {
+  description = "The destination table type for Log Analytics diagnostics."
+  type        = string
+  default     = null
+}
+
+variable "monitor_diagnostic_setting_firewall_enabled_logs" {
+  description = "The firewall log categories to enable."
+  type        = list(string)
+  default     = []
+}
+
+variable "monitor_diagnostic_setting_firewall_metrics" {
+  description = "The firewall metric categories to enable."
+  type        = list(string)
+  default     = []
+}
