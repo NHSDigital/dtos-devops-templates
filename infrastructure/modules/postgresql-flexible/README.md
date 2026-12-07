@@ -57,6 +57,27 @@ module "postgres" {
 }
 ```
 
+## Maintenance window
+
+Set `maintenance_window` to choose when Azure applies scheduled maintenance. Times are UTC.
+
+- `day_of_week`: `0` (Sunday) to `6` (Saturday).
+- `start_hour`: `0` to `23`.
+- `start_minute`: `0` to `59` (optional, defaults to `0`).
+- Defaults to `null`, in which case Azure manages the window (system-managed).
+
+Example, Thursday at 02:00 UTC:
+```hcl
+module "postgres" {
+  ...
+  maintenance_window = {
+    day_of_week  = 4
+    start_hour   = 2
+    start_minute = 0
+  }
+}
+```
+
 ## Alerts
 
 To enable PostgreSQL alerting:
