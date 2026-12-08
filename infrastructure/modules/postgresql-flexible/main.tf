@@ -20,6 +20,15 @@ resource "azurerm_postgresql_flexible_server" "postgresql_flexible_server" {
     }
   }
 
+  dynamic "maintenance_window" {
+    for_each = var.maintenance_window != null ? [var.maintenance_window] : []
+    content {
+      day_of_week  = maintenance_window.value.day_of_week
+      start_hour   = maintenance_window.value.start_hour
+      start_minute = maintenance_window.value.start_minute
+    }
+  }
+
   authentication {
     active_directory_auth_enabled = true
     password_auth_enabled         = var.password_auth_enabled

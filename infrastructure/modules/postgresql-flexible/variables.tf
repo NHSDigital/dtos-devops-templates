@@ -87,6 +87,25 @@ variable "enable_high_availability" {
   default     = false
 }
 
+variable "maintenance_window" {
+  description = "Scheduled maintenance window (UTC) for the PostgreSQL Flexible Server. day_of_week: 0 (Sunday) to 6 (Saturday). When null, Azure manages the window."
+  type = object({
+    day_of_week  = number
+    start_hour   = number
+    start_minute = optional(number, 0)
+  })
+  default = null
+
+  validation {
+    condition = var.maintenance_window == null || (
+      var.maintenance_window.day_of_week >= 0 && var.maintenance_window.day_of_week <= 6 &&
+      var.maintenance_window.start_hour >= 0 && var.maintenance_window.start_hour <= 23 &&
+      var.maintenance_window.start_minute >= 0 && var.maintenance_window.start_minute <= 59
+    )
+    error_message = "day_of_week must be 0-6, start_hour 0-23 and start_minute 0-59."
+  }
+}
+
 variable "storage_mb" {
   # See: https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_flexible_server#storage_mb-2
   description = "The storage size in MB for the PostgreSQL Flexible Server."

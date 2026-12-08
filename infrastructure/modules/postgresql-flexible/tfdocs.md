@@ -229,6 +229,22 @@ Type: `string`
 
 Default: `null`
 
+### <a name="input_maintenance_window"></a> [maintenance\_window](#input\_maintenance\_window)
+
+Description: Scheduled maintenance window (UTC) for the PostgreSQL Flexible Server to choose when Azure applies scheduled maintenance. day\_of\_week: 0 (Sunday) to 6 (Saturday). default: null, Azure manages the window.
+
+Type:
+
+```hcl
+object({
+    day_of_week  = number
+    start_hour   = number
+    start_minute = optional(number, 0)
+  })
+```
+
+Default: `null`
+
 ### <a name="input_password_auth_enabled"></a> [password\_auth\_enabled](#input\_password\_auth\_enabled)
 
 Description: n/a
