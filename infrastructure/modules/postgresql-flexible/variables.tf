@@ -97,7 +97,7 @@ variable "maintenance_window" {
   default = null
 
   validation {
-    condition = var.maintenance_window == null || (
+    condition = var.maintenance_window == null ? true : (
       var.maintenance_window.day_of_week >= 0 && var.maintenance_window.day_of_week <= 6 &&
       var.maintenance_window.start_hour >= 0 && var.maintenance_window.start_hour <= 23 &&
       var.maintenance_window.start_minute >= 0 && var.maintenance_window.start_minute <= 59
